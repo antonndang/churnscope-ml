@@ -3,7 +3,27 @@ import json
 from html import escape
 
 
-def render(m):
+def comparison_table(report):
+    if report is None:
+        return ''
+    base, more = report['original'], report['with_synthetic']
+    rows = ''.join(
+        f"<tr><td>{label}</td><td>{item['train_rows']:,}</td><td>{item['ap']:.4f}</td>"
+        f"<td>{item['auc']:.4f}</td><td>{item['top_10']['found']}</td></tr>"
+        for label, item in [('Original', base), ('With S4E1', more)])
+    lo, hi = report['delta_ci95']['ap']
+    return f"""<section><span>Kaggle Playground · Season 4, Episode 1</span>
+    <h2>Did more training data help?</h2>
+    <p>After overlap checks, {report['overlap_audit']['kept']:,} synthetic rows joined the training set.
+    Both models were evaluated on the same {report['test_rows']:,} original test rows.</p>
+    <div class="scroll"><table><thead><tr><th>Sample</th><th>Train rows</th><th>AP</th><th>ROC AUC</th>
+    <th>Exits in top 10%</th></tr></thead><tbody>{rows}</tbody></table></div>
+    <p>Change in average precision {report['delta']['ap']:+.4f} (paired 95% interval {lo:+.4f} to {hi:+.4f}).
+    This comparison uses related synthetic data. It cannot establish performance on a new bank population.</p>
+    </section>"""
+
+
+def render(m, comparison=None):
     def row(items):
         return '<tr>' + ''.join(f'<td>{escape(str(v))}</td>' for v in items) + '</tr>'
 
@@ -61,6 +81,7 @@ def render(m):
     <section><span>Group audit · test set</span><h2>Where do error rates differ?</h2>
     <table><thead><tr><th>Group</th><th>Rows</th><th>Recall</th><th>False positive rate</th></tr></thead><tbody>{groups}</tbody></table>
     <p>Geography and gender are separate breakdowns at the tuned cutoff. Groups below 50 rows are omitted.</p></section>
+    {comparison_table(comparison)}
     <footer>Educational retrospective study · 500 bootstrap resamples of fixed predictions · No estimate of preventable exits.</footer>
     <script>const points={json.dumps(ranks, allow_nan=False)};</script>"""
     return STYLE + header + body + SCRIPT

@@ -22,5 +22,5 @@ if [[ -n "$remote" ]]; then
   fi
   parent=(-p "$previous")
 fi
-commit=$(git commit-tree "$tree" "${parent[@]}" -m "test: record activity-shuffle simulation for $(git rev-parse --short HEAD)")
+commit=$(git commit-tree "$tree" "${parent[@]}" -m "Check sensitivity to shuffled activity flags at $(git rev-parse --short HEAD)")
 git push origin "$commit:$branch"

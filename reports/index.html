@@ -64,6 +64,15 @@ section,.control,.plot{padding:18px}td,th{padding:8px 3px;font-size:12px}.cards{
     <section><span>Group audit · test set</span><h2>Where do error rates differ?</h2>
     <table><thead><tr><th>Group</th><th>Rows</th><th>Recall</th><th>False positive rate</th></tr></thead><tbody><tr><td>France</td><td>1021</td><td>55.4%</td><td>7.0%</td></tr><tr><td>Germany</td><td>504</td><td>75.5%</td><td>17.0%</td></tr><tr><td>Spain</td><td>475</td><td>56.8%</td><td>6.6%</td></tr><tr><td>Female</td><td>930</td><td>65.2%</td><td>11.9%</td></tr><tr><td>Male</td><td>1070</td><td>60.3%</td><td>6.9%</td></tr></tbody></table>
     <p>Geography and gender are separate breakdowns at the tuned cutoff. Groups below 50 rows are omitted.</p></section>
+    <section><span>Kaggle Playground · Season 4, Episode 1</span>
+    <h2>Did more training data help?</h2>
+    <p>After overlap checks, 13,415 synthetic rows joined the training set.
+    Both models were evaluated on the same 2,000 original test rows.</p>
+    <div class="scroll"><table><thead><tr><th>Sample</th><th>Train rows</th><th>AP</th><th>ROC AUC</th>
+    <th>Exits in top 10%</th></tr></thead><tbody><tr><td>Original</td><td>8,000</td><td>0.7222</td><td>0.8701</td><td>169</td></tr><tr><td>With S4E1</td><td>21,415</td><td>0.7179</td><td>0.8743</td><td>168</td></tr></tbody></table></div>
+    <p>Change in average precision -0.0042 (paired 95% interval -0.0151 to +0.0066).
+    This comparison uses related synthetic data. It cannot establish performance on a new bank population.</p>
+    </section>
     <footer>Educational retrospective study · 500 bootstrap resamples of fixed predictions · No estimate of preventable exits.</footer>
     <script>const points=[{"pct": 5, "reviewed": 100, "found": 94, "precision": 0.94, "recall": 0.23095823095823095, "lift": 4.61916461916462}, {"pct": 10, "reviewed": 200, "found": 169, "precision": 0.845, "recall": 0.4152334152334152, "lift": 4.152334152334152}, {"pct": 15, "reviewed": 300, "found": 222, "precision": 0.74, "recall": 0.5454545454545454, "lift": 3.6363636363636367}, {"pct": 20, "reviewed": 400, "found": 256, "precision": 0.64, "recall": 0.628992628992629, "lift": 3.144963144963145}, {"pct": 25, "reviewed": 500, "found": 287, "precision": 0.574, "recall": 0.7051597051597052, "lift": 2.8206388206388207}, {"pct": 30, "reviewed": 600, "found": 310, "precision": 0.5166666666666667, "recall": 0.7616707616707616, "lift": 2.5389025389025393}, {"pct": 35, "reviewed": 700, "found": 329, "precision": 0.47, "recall": 0.8083538083538083, "lift": 2.30958230958231}, {"pct": 40, "reviewed": 800, "found": 341, "precision": 0.42625, "recall": 0.8378378378378378, "lift": 2.0945945945945947}, {"pct": 45, "reviewed": 900, "found": 356, "precision": 0.39555555555555555, "recall": 0.8746928746928747, "lift": 1.9437619437619438}, {"pct": 50, "reviewed": 1000, "found": 365, "precision": 0.365, "recall": 0.8968058968058968, "lift": 1.7936117936117937}];</script><script>
 const el=id=>document.getElementById(id);

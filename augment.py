@@ -74,4 +74,11 @@ if __name__ == '__main__':
     output = Path('artifacts/augmentation.json')
     output.parent.mkdir(exist_ok=True)
     output.write_text(json.dumps(results, indent=2) + '\n')
+    reference = output.with_name('metrics.json')
+    if reference.exists():
+        from dashboard import render
+        m = json.loads(reference.read_text())
+        if (m['winner'] == 'Gradient boosting' and m['held_out'] == results['test_rows']
+                and all(np.isclose(m['test'][k], results['original'][k]) for k in ('auc', 'ap', 'brier'))):
+            output.with_name('index.html').write_text(render(m, results), encoding='utf-8')
     print(output.read_text())

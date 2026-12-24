@@ -101,7 +101,9 @@ class ChurnTests(unittest.TestCase):
             p = m[key]
             self.assertEqual(p['tp'] + p['fn'], m['test_exits'])
             self.assertEqual(sum(p[k] for k in ['tp', 'fp', 'fn', 'tn']), m['held_out'])
-        self.assertEqual(render(m), Path('reports/index.html').read_text())
+        comparison = json.loads(Path('reports/augmentation.json').read_text())
+        self.assertEqual(render(m, comparison), Path('reports/index.html').read_text())
+        self.assertIn('13,415', render(m, comparison))
         self.assertNotIn('CustomerId', render(m))
 
 
