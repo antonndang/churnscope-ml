@@ -1,0 +1,19 @@
+# Raw tables, private scores and fitted estimators stay local
+data/
+artifacts/
+local/
+*.csv
+*.tsv
+*.parquet
+*.zip
+*.joblib
+*.pkl
+*.pem
+.env*
+*credentials*
+kaggle.json
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+*.log
