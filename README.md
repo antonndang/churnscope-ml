@@ -7,13 +7,17 @@
 
 ![Cumulative gains for the held-out bank data](reports/capture.svg)
 
-Open the downloaded HTML locally to move the capacity slider from 5% to 50%. It works offline and contains only aggregates. The [notebook](ChurnScope.ipynb) also shows the complete capacity table.
+## Try the analysis in two minutes
+
+Open [the notebook](ChurnScope.ipynb) on GitHub to see the saved outputs without installing anything. For a local demo, open [reports/index.html](reports/index.html) in a browser after cloning the repository. Move the slider from 10% to 20%. Reviewing 200 more customers finds 87 more exits and adds 113 false alarms.
+
+To check the arithmetic without downloading either dataset, run `python3 review.py --recall 0.60` from the project root. It reads [the published test results](reports/metrics.json) using only the Python standard library. The smallest tested budget meeting that target is 400 reviews.
 
 ## Where the data came from
 
 | Sample | Source | How it was used |
 | --- | --- | --- |
-| 10,000 customers | `Churn_Modelling.csv` supplied with the original exercise. [Churn Modelling on Kaggle](https://www.kaggle.com/datasets/shrutimechlearn/churn-modelling) is a public reference for the same schema. | 8,000 rows for development and 2,000 for testing |
+| 10,000 customers | `Churn_Modelling.csv` ([source and checksum](DATA.md)). [Churn Modelling on Kaggle](https://www.kaggle.com/datasets/shrutimechlearn/churn-modelling) is a public reference for the same schema. | 8,000 rows for development and 2,000 for testing |
 | 165,034 synthetic rows | [Kaggle Playground Series S4E1](https://www.kaggle.com/competitions/playground-series-s4e1/data), labeled training file from a [public mirror](https://github.com/aaronteork/kaggle-binary_classification_bank_churn/blob/911becd02278325cfaeaaeb8bb55e79bb9635a66/data/train.csv) | 13,415 rows retained for a separate training experiment |
 
 The [data notes](DATA.md) include file fingerprints, filtering rules and download instructions. No customer records or individual scores are published here.
@@ -71,7 +75,7 @@ python stress.py
 
 On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. The interactive report test runs separately with `node tests/dashboard.cjs` on Node 20+.
 
-To reproduce training, follow the [data guide](DATA.md) and put the input at `data/Churn_Modelling.csv`. For notebook use, select this environment as the Jupyter kernel and set `REFIT = True` in the first cell.
+To reproduce training, follow the [data guide](DATA.md) and put the input at `data/Churn_Modelling.csv`. For Jupyter, install the notebook interface separately with `python -m pip install jupyterlab`, then run `python -m jupyterlab ChurnScope.ipynb`. Set `REFIT = True` to train the four candidates. Section 6 has a separate `REPEAT_COMPARISON` switch for the Kaggle experiment. Both switches default to reading saved results.
 
 ```bash
 python churnscope.py train
@@ -79,7 +83,7 @@ python churnscope.py train
 python churnscope.py score --data data/new_customers.csv
 ```
 
-Training writes the dashboard, metrics and fitted pipeline to `artifacts/`. Scoring uses that local model and returns zero-based row offsets, scores and flags in `artifacts/scores.csv`. Only load models you trained yourself. Keep individual scores and raw data private.
+Check the training run against the reference values of 0.7222 AP and 0.8701 ROC AUC. Small floating-point differences are possible. Training writes the dashboard, metrics and fitted pipeline to `artifacts/`. Scoring uses that local model and returns zero-based row offsets, scores and flags in `artifacts/scores.csv`. The flag uses the development F1 cutoff. For a fixed 10% review list, sort by score in descending order and take the top tenth instead. Only load models you trained yourself. Keep individual scores and raw data private.
 
 ### Explore the trade-offs without a training run
 
