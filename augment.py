@@ -1,12 +1,13 @@
-"""Optional Kaggle S4E1 training-only sensitivity study. Keep the primary run untouched."""
+"""Kaggle S4E1 augmentation study with a fixed original holdout. Keep the primary run untouched."""
 import argparse
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from churnscope import FEATURES, TARGET, candidates, metrics, split, validate
+from churnscope import FEATURES, SEED, TARGET, candidates, capacity, metrics, split, validate
 
 
 def filter_extra(base, extra):
@@ -26,17 +27,40 @@ def filter_extra(base, extra):
     return valid, counts
 
 
-def compare(base, extra):
+def paired_intervals(y, original, extended, n_boot=500):
+    # Keep paired predictions together when drawing a new test sample.
+    rng = np.random.default_rng(SEED)
+    changes = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, len(y), size=len(y))
+        if np.unique(y[idx]).size < 2:
+            continue
+        left = metrics(y[idx], original[idx])
+        right = metrics(y[idx], extended[idx])
+        changes.append({key: right[key] - left[key] for key in left})
+    return {key: np.percentile([d[key] for d in changes], [2.5, 97.5]).tolist()
+            for key in ('ap', 'auc', 'brier')}
+
+
+def compare(base, extra, n_boot=500):
     dev, test = split(base)
     clean, counts = filter_extra(base, extra)
     if clean.empty:
         raise ValueError(f'No extra rows passed the overlap checks: {counts}')
     report = {'overlap_audit': counts, 'warning': 'Synthetic source may encode information about reference data.'}
+    y = test[TARGET].to_numpy()
+    predictions = {}
     for name, data in [('original', dev), ('with_synthetic', pd.concat([dev, clean], ignore_index=True))]:
         model = candidates()['Gradient boosting']
         model.fit(data[FEATURES], data[TARGET])
         scores = model.predict_proba(test[FEATURES])[:, 1]
-        report[name] = {'train_rows': len(data), **metrics(test[TARGET], scores)}
+        predictions[name] = scores
+        report[name] = dict(train_rows=len(data), top_10=capacity(y, scores, 10), **metrics(y, scores))
+    report['test_rows'] = len(test)
+    report['delta'] = {key: report['with_synthetic'][key] - report['original'][key]
+                       for key in ('ap', 'auc', 'brier')}
+    report['bootstrap_repeats'] = n_boot
+    report['delta_ci95'] = paired_intervals(y, predictions['original'], predictions['with_synthetic'], n_boot)
     return report
 
 

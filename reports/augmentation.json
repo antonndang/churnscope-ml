@@ -1,0 +1,59 @@
+{
+  "overlap_audit": {
+    "input_rows": 165034,
+    "existing_id": 141586,
+    "repeated": 10027,
+    "matched_profile": 6,
+    "kept": 13415
+  },
+  "warning": "Synthetic source may encode information about reference data.",
+  "original": {
+    "train_rows": 8000,
+    "top_10": {
+      "pct": 10,
+      "reviewed": 200,
+      "found": 169,
+      "precision": 0.845,
+      "recall": 0.4152334152334152,
+      "lift": 4.152334152334152
+    },
+    "ap": 0.7221723657072779,
+    "auc": 0.8700827175403447,
+    "brier": 0.09872573977720947
+  },
+  "with_synthetic": {
+    "train_rows": 21415,
+    "top_10": {
+      "pct": 10,
+      "reviewed": 200,
+      "found": 168,
+      "precision": 0.84,
+      "recall": 0.41277641277641275,
+      "lift": 4.127764127764128
+    },
+    "ap": 0.7179333866006796,
+    "auc": 0.874267950539137,
+    "brier": 0.09923260483742764
+  },
+  "test_rows": 2000,
+  "delta": {
+    "ap": -0.004238979106598317,
+    "auc": 0.004185232998792254,
+    "brier": 0.0005068650602181729
+  },
+  "bootstrap_repeats": 500,
+  "delta_ci95": {
+    "ap": [
+      -0.015096350746473327,
+      0.006627381476402185
+    ],
+    "auc": [
+      -0.001622171145311016,
+      0.010135190136190016
+    ],
+    "brier": [
+      -0.0016280187906763158,
+      0.002906481198154887
+    ]
+  }
+}

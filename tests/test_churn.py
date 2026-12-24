@@ -77,7 +77,7 @@ class ChurnTests(unittest.TestCase):
         self.assertEqual(counts['existing_id'], 3)
         self.assertEqual(counts['matched_profile'], 1)
         self.assertEqual(len(kept), 100)
-        result = compare(self.d, extra)
+        result = compare(self.d, extra, n_boot=10)
         self.assertEqual(result['with_synthetic']['train_rows'], 580)
         self.assertEqual(result['original']['train_rows'], 480)
 
