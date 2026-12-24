@@ -1,0 +1,5 @@
+{
+  "capacity-floor": "Given a desired recall fraction in (0,1], find the smallest published review budget meeting it. Return None if none qualifies. Test exact, unreachable and invalid targets.",
+  "alert-cost": "Given nonnegative hypothetical costs for one false alert and one missed exit, return total costs for both published threshold policies. Include zero-cost and invalid-input tests. Do not estimate intervention effects.",
+  "error-gaps": "Given a segment field, compute the maximum minus minimum reported false-positive rate within that field. Reject unknown fields and avoid mixing overlapping group definitions."
+}

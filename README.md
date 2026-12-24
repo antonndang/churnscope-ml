@@ -68,6 +68,8 @@ Training writes the dashboard, metrics and fitted pipeline to `artifacts/`. Scor
 - After checks pass, only a changed aggregate `stress.json` is committed to [automation/robustness](https://github.com/antonndang/churnscope-ml/tree/automation/robustness). The branch has independent history. The same publishing path runs on manual dispatch from main and main commits prefixed with `release: `. No force push or empty commit is used.
 - Run it on demand in [Actions](https://github.com/antonndang/churnscope-ml/actions/workflows/validation.yml) → **Run workflow**. GitHub may queue scheduled runs. The public simulation tests the pipeline. It cannot detect drift in private bank data.
 
+For a separate, opt-in **Codex development queue** on your own machine, see [local automation](automation/README.md). It tests small analysis extensions and pushes each to a review branch. This helper is disabled by default.
+
 ## Limitations and provenance
 
 Age and product count produced the largest permutation drops in test AP. These dependencies do not establish causes. At the tuned cutoff the false-positive rate is about 17.0% in Germany and 6.6% in Spain. Gender and geography are predictors, so group disparities warrant review. No timestamps, intervention outcomes or independent later cohort are available. This educational benchmark does not establish future performance or preventable exits. Do not use it to make decisions about individual customers.
