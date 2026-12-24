@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="350" viewBox="0 0 1080 350" role="img" aria-labelledby="title desc">
+<title id="title">ChurnScope holdout gains</title>
+<desc id="desc">The highest-scoring tenth of customers includes 169 out of 407 observed exits. A random tenth would contain about 41.</desc>
+<rect width="1080" height="350" fill="#103d36" rx="18"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#f6fcfa">
+<text x="42" y="52" font-weight="bold" font-size="15" fill="#96e6c7" letter-spacing="2">CHURNSCOPE  /  TEST RESULTS</text>
+<text x="40" y="130" font-size="64" font-weight="bold">4.15×</text>
+<text x="43" y="168" font-size="23" font-weight="bold">lift at 10% capacity</text>
+<g font-size="17" fill="#d2e8e1">
+<text x="43" y="214">The top 200 scores include</text>
+<text x="43" y="241">169 of 407 observed exits.</text>
+<text x="43" y="302" fill="#96e6c7">84.5% precision  ·  41.5% recall</text>
+</g>
+<text x="500" y="42" font-weight="bold" font-size="17">Share of exits captured</text>
+<path d="M793 37H822" stroke="#85f4c9" stroke-width="4"/><text x="830" y="42" font-size="14">Model</text>
+<path d="M896 37H925" stroke="#bccec7" stroke-width="2" stroke-dasharray="6 4"/><text x="933" y="42" font-size="14">Random</text>
+<g font-size="14" fill="#cce2db">
+<path d="M500 274.0H1000" stroke="#365f56"/><text x="487" y="279.0" text-anchor="end">0%</text>
+<path d="M500 222.75H1000" stroke="#365f56"/><text x="487" y="227.75" text-anchor="end">25%</text>
+<path d="M500 171.5H1000" stroke="#365f56"/><text x="487" y="176.5" text-anchor="end">50%</text>
+<path d="M500 120.25H1000" stroke="#365f56"/><text x="487" y="125.25" text-anchor="end">75%</text>
+<path d="M500 69.0H1000" stroke="#365f56"/><text x="487" y="74.0" text-anchor="end">100%</text>
+<text x="500" y="299" text-anchor="middle">0%</text>
+<text x="600" y="299" text-anchor="middle">10%</text>
+<text x="700" y="299" text-anchor="middle">20%</text>
+<text x="800" y="299" text-anchor="middle">30%</text>
+<text x="900" y="299" text-anchor="middle">40%</text>
+<text x="1000" y="299" text-anchor="middle">50%</text>
+<text x="750" y="330" text-anchor="middle">Share of customers reviewed</text>
+</g>
+<polygon points="500,274 550,226.7 600,188.9 650,162.2 700,145.1 750,129.4 800,117.9 850,108.3 900,102.2 950,94.7 1000,90.2 1000,274" fill="#215348" fill-opacity=".7"/>
+<path d="M500 274L1000 171.5" stroke="#bccec7" stroke-width="2.5" stroke-dasharray="7 5"/>
+<polyline points="500,274 550,226.7 600,188.9 650,162.2 700,145.1 750,129.4 800,117.9 850,108.3 900,102.2 950,94.7 1000,90.2" fill="none" stroke="#85f4c9" stroke-width="4" stroke-linejoin="round"/>
+<path d="M600 274V188.9" stroke="#fec790" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="600" cy="188.9" fill="#ffa469" stroke="white" stroke-width="2" r="7"/>
+</g></svg>
