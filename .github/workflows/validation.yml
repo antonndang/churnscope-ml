@@ -1,0 +1,54 @@
+name: Validate and monitor ChurnScope
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * *'
+      timezone: 'America/Los_Angeles'
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: node tests/dashboard.cjs
+      - run: python stress.py
+      - id: report
+        run: echo "json=$(jq -c . artifacts/stress.json)" >> "$GITHUB_OUTPUT"
+    outputs:
+      json: ${{ steps.report.outputs.json }}
+
+  publish:
+    needs: checks
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+    concurrency: publish-robustness
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+      - name: Push only the synthetic aggregate to automation/robustness
+        env:
+          REPORT: ${{ needs.checks.outputs.json }}
+        run: |
+          mkdir -p artifacts
+          printf '%s\n' "$REPORT" | jq -e . > artifacts/stress.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          bash automation/publish-stress.sh
