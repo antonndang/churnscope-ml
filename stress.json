@@ -1,0 +1,17 @@
+{
+  "scenario": "Synthetic simulation only. Shuffle the activity flag on the same test rows.",
+  "seed": 20261223,
+  "train_size": 3200,
+  "test_size": 800,
+  "clean": {
+    "ap": 0.5287079957910612,
+    "auc": 0.7601739423085438,
+    "brier": 0.14483637162880508
+  },
+  "shuffled": {
+    "ap": 0.41584857564528593,
+    "auc": 0.6711746419746527,
+    "brier": 0.1684181898775538
+  },
+  "ap_loss": 0.11285942014577527
+}
