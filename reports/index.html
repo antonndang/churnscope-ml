@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>ChurnScope | Bank retention</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f2;color:#102e29;font:16px/1.45 system-ui,sans-serif;margin:auto;
+max-width:1170px;padding:0 26px 35px;font-variant-numeric:tabular-nums}header,.intro,.cards,.limits,.stats{
+display:flex;justify-content:space-between;align-items:center}header{padding:22px 0;border-bottom:1px solid #ccd9d3}
+strong{font-size:22px;letter-spacing:-1px}i{display:inline-block;width:17px;height:17px;border-radius:50%;
+border:5px solid #008369;margin-right:9px}span{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:1.5px;color:#537067}
+.intro{margin:30px 0;gap:22px;flex-wrap:wrap}h1{font-size:clamp(31px,4vw,46px);line-height:1.12;letter-spacing:-1.9px;
+margin:8px 0}p,footer,small{font-size:13px;color:#52675f;margin:12px 0 0}b{display:block;color:#087761;font-size:30px;line-height:1.35}
+.cards{gap:28px}.cards>div{border-left:2px solid #c9ddd4;padding-left:17px}.cards small{font-size:12px}
+section{background:white;border:1px solid #dce4de;border-radius:18px;margin-bottom:16px;padding:25px;min-width:0}
+.hero,.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hero{grid-template-columns:42% 1fr;padding:0;overflow:hidden;
+background:#fafffc}.control{background:#103d36;color:white;padding:31px;display:flex;flex-direction:column;justify-content:center}
+.control span,.control small,.stats{color:#b9dbce}.control h2{font-size:30px;margin-bottom:21px}
+h2{font-size:22px;letter-spacing:-.7px;margin:6px 0 18px;line-height:1.25}output,.stats b{color:#89f1c9}
+input{width:100%;accent-color:#83ebc6;cursor:pointer;margin:0}.limits small{margin:0}
+.stats{border-top:1px solid #3d635a;padding-top:17px;font-size:13px}.stats b{font-size:25px}
+#found{font-size:16px;margin:24px 0;color:white}.plot{padding:22px 28px 18px}.plot svg{display:block;width:100%;margin:10px 0}
+.legend{text-align:center;color:#087761;font-size:13px;font-weight:600}em{color:#607b71;font-style:normal}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;border-bottom:1px solid #e6eee9;padding:9px 6px}
+th{font-size:12px;color:#52675f}td:first-child,th:first-child{text-align:left}.rank tbody tr:first-child{background:#e1f6ed;color:#07644f;font-weight:650}
+.scroll{overflow-x:auto}.bar{display:grid;grid-template-columns:130px 1fr 48px;align-items:center;gap:12px;margin:16px 0}
+meter{width:100%;height:19px}meter::-webkit-meter-optimum-value{background:#0a856a}footer{text-align:center;margin:24px auto}
+@media(max-width:820px){.hero,.grid{grid-template-columns:1fr}.hero{gap:0}body{padding:0 12px 20px}header span{display:none}
+section,.control,.plot{padding:18px}td,th{padding:8px 3px;font-size:12px}.cards{gap:12px}.cards>div{padding-left:10px}
+.cards b{font-size:25px}.bar{grid-template-columns:112px 1fr 38px;gap:8px}.stats b{font-size:21px}}
+</style><body><header><strong><i></i>ChurnScope</strong><span>Bank retention &nbsp; / &nbsp; Model report</span></header>
+    <div class="intro"><div><span>Held-out results · 2,000 customers</span>
+    <h1>Who leaves the bank?</h1>
+    <p>Gradient boosting &nbsp;·&nbsp; 407 observed exits &nbsp;·&nbsp;
+    20.3% baseline exit rate</p></div><div class="cards"><div><span>Average precision</span><b>0.722</b>
+        <small>95% CI &nbsp; 0.682 – 0.760</small></div><div><span>ROC AUC</span><b>0.870</b>
+        <small>95% CI &nbsp; 0.846 – 0.889</small></div></div></div><section class="hero">
+    <div class="control"><span>Review capacity</span><h2>Review the top <output id="pct">10%</output></h2>
+    <input type="range" aria-label="Percentage of customers reviewed" min="5" max="50" step="5" value="10" id="slider">
+    <div class="limits"><small>5%</small><small>50%</small></div>
+    <p id="found" aria-live="polite"></p>
+    <div class="stats"><div>Precision<b id="precision"></b></div><div>Recall<b id="recall"></b></div><div>Lift<b id="lift"></b></div></div></div>
+    <div class="plot"><span>Share of all exits captured</span>
+    <svg viewBox="-46 -14 568 263" role="img" aria-label="Cumulative share of observed exits captured as review capacity increases">
+    <g stroke="#d4e4dd" stroke-width="1"><path d="M0 0H500M0 55H500M0 110H500M0 165H500M0 220H500"/></g>
+    <g fill="#507067" font-size="12" text-anchor="end">
+    <text x="-8" y="5">100%</text><text x="-8" y="60">75%</text><text x="-8" y="115">50%</text>
+    <text x="-8" y="170">25%</text><text x="-8" y="224">0%</text></g>
+    <g fill="#507067" font-size="12" text-anchor="middle">
+    <text x="0" y="241">0%</text><text x="100" y="241">10%</text><text x="200" y="241">20%</text><text x="300" y="241">30%</text><text x="400" y="241">40%</text><text x="500" y="241">50%</text></g>
+    <polygon points="0,220 50,169.189 100,128.649 150,100.000 200,81.622 250,64.865 300,52.432 350,42.162 400,35.676 450,27.568 500,22.703 500,220" fill="#bdebdc" opacity=".52"/>
+    <path d="M0 220L500 110" stroke="#667e77" stroke-width="2.5" stroke-dasharray="6,5"/>
+    <polyline points="0,220 50,169.189 100,128.649 150,100.000 200,81.622 250,64.865 300,52.432 350,42.162 400,35.676 450,27.568 500,22.703" fill="none" stroke="#087761" stroke-width="4" stroke-linejoin="round"/>
+    <line id="guide" x1="0" x2="0" y1="0" y2="220" stroke="#cc602d" stroke-dasharray="5,4"/>
+    <circle id="dot" r="7" fill="#d96126" stroke="white" stroke-width="3"/></svg>
+    <div class="legend">━ &nbsp;Ranked by score &nbsp; &nbsp; <em>┄ &nbsp;Random selection</em></div></div></section>
+    <div class="grid"><section><span>Model selection · 8,000 development rows</span>
+    <h2>Five-fold comparison</h2>
+    <table class="rank"><thead><tr><th>Model</th><th>AP ↑</th><th>AUC ↑</th><th>Brier ↓</th></tr></thead><tbody><tr><td>Gradient boosting</td><td>0.697</td><td>0.864</td><td>0.102</td></tr><tr><td>Random forest</td><td>0.683</td><td>0.858</td><td>0.105</td></tr><tr><td>Neural network</td><td>0.677</td><td>0.852</td><td>0.106</td></tr><tr><td>Logistic regression</td><td>0.620</td><td>0.831</td><td>0.116</td></tr></tbody></table>
+    <p>Winner selected by pooled out-of-fold average precision (AP).</p></section>
+    <section><span>Permutation importance · test set</span><h2>Which inputs matter most?</h2><p class="bar">Age<meter min="0" max="0.2663769874238973" value="0.2663769874238973"></meter>0.266</p><p class="bar">NumOfProducts<meter min="0" max="0.2663769874238973" value="0.2639059811046976"></meter>0.264</p><p class="bar">IsActiveMember<meter min="0" max="0.2663769874238973" value="0.1007163994841091"></meter>0.101</p><p class="bar">Balance<meter min="0" max="0.2663769874238973" value="0.04740729936003403"></meter>0.047</p><p class="bar">Geography<meter min="0" max="0.2663769874238973" value="0.040645120111651334"></meter>0.041</p>
+    <p>Mean drop in AP after shuffling one input eight times. This measures model reliance, not causation.</p></section></div>
+    <section><span>Threshold analysis · test set</span><h2>How many exits do we miss?</h2>
+    <div class="scroll"><table><thead><tr><th>Cutoff</th><th>Hits</th><th>False alerts</th><th>Misses</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+    <tbody><tr><td>0.500</td><td>201</td><td>58</td><td>206</td><td>77.6%</td><td>49.4%</td><td>0.604</td></tr><tr><td>0.328</td><td>257</td><td>145</td><td>150</td><td>63.9%</td><td>63.1%</td><td>0.635</td></tr></tbody></table></div>
+    <p>The second cutoff maximizes development F1. The slider above uses a separate fixed-capacity policy.</p></section>
+    <section><span>Group audit · test set</span><h2>Where do error rates differ?</h2>
+    <table><thead><tr><th>Group</th><th>Rows</th><th>Recall</th><th>False positive rate</th></tr></thead><tbody><tr><td>France</td><td>1021</td><td>55.4%</td><td>7.0%</td></tr><tr><td>Germany</td><td>504</td><td>75.5%</td><td>17.0%</td></tr><tr><td>Spain</td><td>475</td><td>56.8%</td><td>6.6%</td></tr><tr><td>Female</td><td>930</td><td>65.2%</td><td>11.9%</td></tr><tr><td>Male</td><td>1070</td><td>60.3%</td><td>6.9%</td></tr></tbody></table>
+    <p>Geography and gender are separate breakdowns at the tuned cutoff. Groups below 50 rows are omitted.</p></section>
+    <footer>Educational retrospective study · 500 bootstrap resamples of fixed predictions · No estimate of preventable exits.</footer>
+    <script>const points=[{"pct": 5, "reviewed": 100, "found": 94, "precision": 0.94, "recall": 0.23095823095823095, "lift": 4.61916461916462}, {"pct": 10, "reviewed": 200, "found": 169, "precision": 0.845, "recall": 0.4152334152334152, "lift": 4.152334152334152}, {"pct": 15, "reviewed": 300, "found": 222, "precision": 0.74, "recall": 0.5454545454545454, "lift": 3.6363636363636367}, {"pct": 20, "reviewed": 400, "found": 256, "precision": 0.64, "recall": 0.628992628992629, "lift": 3.144963144963145}, {"pct": 25, "reviewed": 500, "found": 287, "precision": 0.574, "recall": 0.7051597051597052, "lift": 2.8206388206388207}, {"pct": 30, "reviewed": 600, "found": 310, "precision": 0.5166666666666667, "recall": 0.7616707616707616, "lift": 2.5389025389025393}, {"pct": 35, "reviewed": 700, "found": 329, "precision": 0.47, "recall": 0.8083538083538083, "lift": 2.30958230958231}, {"pct": 40, "reviewed": 800, "found": 341, "precision": 0.42625, "recall": 0.8378378378378378, "lift": 2.0945945945945947}, {"pct": 45, "reviewed": 900, "found": 356, "precision": 0.39555555555555555, "recall": 0.8746928746928747, "lift": 1.9437619437619438}, {"pct": 50, "reviewed": 1000, "found": 365, "precision": 0.365, "recall": 0.8968058968058968, "lift": 1.7936117936117937}];</script><script>
+const el=id=>document.getElementById(id);
+function update(){
+  const p=points.find(v=>v.pct===Number(el('slider').value));
+  el('pct').textContent=p.pct+'%';
+  el('found').textContent='Reviewing '+p.reviewed.toLocaleString('en-US')+' customers finds '+p.found+' observed exits and '+(p.reviewed-p.found)+' false alerts.';
+  for(const key of ['precision','recall']) el(key).textContent=(100*p[key]).toFixed(1)+'%';
+  el('lift').textContent=p.lift.toFixed(2)+'×';
+  const x=p.pct*10,y=220*(1-p.recall);
+  el('dot').setAttribute('cx',x);el('dot').setAttribute('cy',y);
+  el('guide').setAttribute('x1',x);el('guide').setAttribute('x2',x);el('guide').setAttribute('y1',y);
+}
+el('slider').addEventListener('input',update);update();
+</script></body></html>
